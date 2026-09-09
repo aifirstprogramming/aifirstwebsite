@@ -32,9 +32,11 @@ irm https://aifirstprogramming.com/install.ps1 | iex
 Nothing else is required — no Node, no Python, no JVM. The download is a single self-contained
 program with all the book content inside it, so it works offline once installed.
 
-The installer continues directly into guided setup. It asks which book you are
-reading, creates a learning workspace, and offers to start the built-in learner;
-there is no second initialization command to copy and paste.
+On Linux and Windows, the installer continues directly into guided setup. On
+macOS, open a new terminal and run `aifirst init` when installation finishes;
+this temporary extra step avoids a Bun terminal-input bug. Guided setup asks
+which book you are reading, creates a learning workspace, and offers to start
+the built-in learner.
 
 ### Download
 
