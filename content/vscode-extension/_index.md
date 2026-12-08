@@ -7,21 +7,22 @@ description: "Companion VS Code extension for the AI First Programming book seri
 
 ## AI First VS Code Extension
 
-The **AI First Programming** VS Code extension is a companion tool for the book series that provides easy access to book examples, prompts, and code responses. The extension includes a Language Model Chat Provider that returns exact code examples from the books, allowing you to practice with AI features in VS Code without using your Copilot token quota.
+The **AI First Programming** VS Code extension is a companion tool for the book series that provides easy access to book examples, prompts, and code responses. The extension includes a Language Model Chat Provider that returns exact code examples from the books, allowing you to practice with AI features in VS Code without using your Copilot token quota. **Find Book Example** inserts the book's code into your file with or without Copilot.
 
 ### Features
 
 - **Book Content Browser**: Navigate through book content organized by book, section, chapter, and example in a convenient sidebar tree view
 - **Example Viewer**: View detailed prompts and code responses with syntax highlighting
+- **Find Book Example**: Paste a prompt from the book and insert its code at your cursor, with or without Copilot
 - **Copy Functionality**: Easily copy prompts and responses to use in your code editor
-- **AI First Book Examples Model**: A custom language model that returns exact code examples from the books
+- **AI First Programming Model**: A chat model that returns exact code examples from the books
 - **Language-Aware Matching**: Automatically matches prompts based on your active editor's programming language
-- **Zero Token Cost**: Use the AI First Book Examples model without consuming your Copilot token quota
+- **Zero Token Cost**: Use the AI First Programming model without consuming your Copilot token quota
 
 ### Requirements
 
-- Visual Studio Code version 1.102.0 or later
-- GitHub Copilot (Free or Pro plan) - Note: Enterprise licenses may not support the "Manage Models" feature
+- Visual Studio Code version 1.104.0 or later
+- For the chat model only: GitHub Copilot Chat, which is built into current VS Code (install the **GitHub Copilot Chat** extension on older versions). A GitHub sign-in is optional: the AI First model works signed out, and a personal Copilot Free account also works. The Books panel, the example viewer and Find Book Example need none of this.
 
 ### Installation
 
@@ -31,104 +32,92 @@ Or search in VS Code: open the **Extensions** icon, type **"ai first programming
 
 After installation, you'll see a new icon in the sidebar with a picture of a book that has "A" and "I" on the pages. Click this icon to open the extension.
 
-### Using the Plugin
+### Getting Book Code into Your File
 
-#### Browsing Book Content
+#### Find Book Example (always works)
+
+This works whatever your Copilot setup, and never uses AI credits:
+
+1. Open the file you want the code in (a new untitled file is fine) and place your cursor, or select code to replace
+2. Run **AI First: Find Book Example…** from the Command Palette, the editor's right-click menu, or with `Ctrl+Alt+Shift+B` (`Cmd+Alt+Shift+B` on Mac)
+3. Paste the prompt from the book and press Enter
+4. The matching book code opens beside your file. Choose **Insert** to add it at your cursor, **Copy**, or **Open in New Editor**
+
+Matching uses your file's language, so a Python file gets the Python book's code. Insert is a normal edit: `Ctrl+Z` / `Cmd+Z` undoes it. If the file changed after the example was matched, nothing is inserted and you'll be asked to run the command again.
+
+#### Browsing the Books
 
 1. Click the **AI First Programming** icon in the sidebar (the book icon with "A" and "I")
-2. Navigate through the hierarchical structure:  
-   * **Books** → **Sections** → **Chapters** → **Examples**
-3. Click on any example to view its details in a webview panel
+2. Navigate **Books** → **Sections** → **Chapters** → **Examples**
+3. Click an example to open it beside your editor, with its prompts and code responses
 
-#### Viewing Examples
-
-When you click on an example, a panel will open showing:
-
-- **Example Title and Description**
-- **Prompts**: The exact prompts used in the book
-- **Responses**: The corresponding code responses with syntax highlighting
-
-#### Copying Prompts and Responses
-
-Each example view includes copy buttons:
-
-- **Copy Prompt**: Copies the prompt text to your clipboard
-- **Copy Response**: Copies the code response to your clipboard
-
-You can then:
-
-1. Open a new editor (`Ctrl+N` / `Cmd+N`)
-2. Paste the prompt into GitHub Copilot Chat (`Ctrl+Shift+I` / `Cmd+Shift+I`)
-3. Use the generated code, or if it doesn't match the book example, paste the response from the plugin
+Each example has **Copy Prompt** and **Copy Response** buttons, and each response has an **Insert into Editor** button that puts the code into the last file you were editing after you confirm.
 
 > **Tip**: We recommend always trying the prompt first, but don't hesitate to use the book response if needed!
 
-### Enabling the AI First Book Examples Model
+### Using the AI First Model in VS Code Chat
 
-The AI First Programming extension includes a custom language model that returns exact code examples from the books. This feature allows you to practice using AI features in VS Code without using your Copilot token quota.
+VS Code's chat can send your prompt to the **AI First Programming** model instead of an AI model. You then practice the book's workflow, typing prompts into chat, and get exactly the code the book shows.
 
-#### Step 1: Open an AI Prompt
+#### 1. Make the model visible
 
-1. Open any file in VS Code
-2. Bring up an AI prompt by typing:  
-   * **Mac**: `Cmd+I`  
-   * **Windows/Linux**: `Ctrl+I`
+1. Run **Chat: Manage Language Models** from the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`)
+2. Expand the **AI First** group and click the **eye icon** next to **AI First Programming**, so the row is bold
 
-#### Step 2: Access Model Selection
+#### 2. Choose AI First wherever you chat
 
-1. Click on the **model drop-down** dialog in the chat interface, or
-2. Type the keyboard shortcut:  
-   * **Mac**: `Cmd+Alt+.`  
-   * **Windows/Linux**: `Ctrl+Alt+.`
+The model button at the bottom of each chat input shows which model will answer. Click it (or press `Ctrl+Alt+.` / `Cmd+Alt+.`) and choose **AI First Programming**.
 
-This will bring up a pick list of available models.
+Check that button whenever you start a chat. VS Code remembers a separate choice for the chat panel in each agent harness, for inline chat and for the Agents window, and a new chat can start on **Auto** or **Copilot Fusion**. Those are AI models: they write their own code instead of the book's, and with a Copilot account they count against your Copilot usage.
 
-#### Step 3: Open Manage Models
+#### 3. Send the book prompt
 
-1. In the model selection drop-down, click on **"Manage Models…"** (usually the last item)
-2. This opens the Manage Language Models dialog
+**Chat panel** (`Ctrl+Alt+I` / `Ctrl+Cmd+I`, or the chat icon in the title bar):
 
-#### Step 4: Enable AI First Book Examples
+- With the default **Copilot** agent harness, the book code appears in the chat. Hover over it and click **Insert At Cursor** (or press `Ctrl+Enter`, `Cmd+Enter` on Mac) to put it at your cursor exactly as printed. Avoid **Apply in Editor**: it asks a Copilot model to merge the code into your file, which can change or delete your existing lines.
+- With the **Local** harness (chosen at the bottom of the chat input; VS Code is removing it in February 2027), the book code is inserted into your open saved file. Choose **Keep** or **Undo**.
 
-1. In the Manage Language Models dialog, find **"AI First Book Examples"** (it should be near the top alphabetically)
-2. Click on it to open the model settings
-3. Check the checkbox to **enable** the model
-4. Click **"OK"** to save your changes
+**Inline chat** (`Ctrl+I` / `Cmd+I` in the editor): save your file first, as a `.py` or `.java` file (an empty file is fine). The book code is inserted at your cursor; choose **Keep** or **Undo**. In an untitled file the code is shown in the inline chat instead, with a reminder to use Find Book Example.
 
-#### Step 5: Select the Model
+#### If AI First isn't in the model list
 
-1. Return to your AI prompt
-2. Click the model selection drop-down again
-3. You should now see **"AI First Book Examples"** as an available option
-4. Select it to start using the book examples model
+The Copilot agent harness only lists models from extensions while the VS Code setting `chat.agentHost.byokModels.enabled` is on. It is on by default, but it is marked experimental, so VS Code can turn it off. When it is off:
 
-### Using the Model
+- signed out, a prompt fails with "Authentication is required to start a session"
+- signed in, chat quietly switches to Copilot Fusion, which answers with AI-written code
 
-Once enabled and selected, all your prompts will return the exact code responses that match the book text. Benefits include:
+Turn the setting on (restart VS Code if AI First still doesn't appear), or switch the chat to the **Local** harness while it exists. Find Book Example always works.
 
-- ✅ **Exact book examples**: Get the same code as shown in the book
-- ✅ **No token costs**: Complete all book exercises without using your Copilot quota
-- ✅ **Language-aware**: Automatically matches prompts based on your active editor's language
-- ✅ **Practice mode**: Perfect for learning AI-assisted coding without worrying about limits
+#### Things to know
 
-> **Caution**: The AI First Book Model only works with individual GitHub plans like Free and Copilot Pro. If you have an enterprise GitHub license from your work, the "Manage Models…" menu item will be missing from the drop-down. To use the AI First Book Model, you will need to create a separate GitHub account and associate it with Copilot.
+- **AI usage**: the AI First model never calls an AI service. If you are signed in to GitHub, VS Code can still use Copilot models for its own background tasks, such as naming a chat. Use Find Book Example if you need a path that makes no AI calls at all.
+- **Copilot Business or Enterprise**: if your Copilot access comes from an employer, your administrator's policies may hide models supplied by extensions, including this one. We have not tested those plans. Find Book Example works regardless.
+
+#### Compatibility
+
+| | Needs | Tested on |
+|---|---|---|
+| Books panel, example viewer, Find Book Example | VS Code 1.104 or later | 1.104 and 1.148 on Windows, macOS and Linux |
+| AI First model in the chat panel and inline chat | VS Code with Copilot Chat; signed out or a personal Copilot plan | 1.148 |
+| AI First model in the Agents window | A personal Copilot plan | 1.148 |
 
 ### Getting Started Walkthrough
 
 When you first install the extension, VS Code will offer a getting started walkthrough that guides you through:
-
-1. Enabling the AI First Book Examples model
+1. Inserting book code with Find Book Example
 2. Exploring the book content
 3. Opening examples
-4. Copying example code
-5. Using examples with GitHub Copilot Chat
+4. Copying example prompts
+5. Making the AI First model visible in chat (optional)
+6. Using the AI First model in chat (optional)
 
 You can access this walkthrough anytime from the VS Code welcome page or by searching for "Get Started with AI First Programming" in the Command Palette.
 
 ### Keyboard Shortcuts
 
-- **Open AI Prompt**: `Cmd+I` (Mac) / `Ctrl+I` (Windows/Linux)
+- **Inline chat**: `Cmd+I` (Mac) / `Ctrl+I` (Windows/Linux)
 - **Model Selection**: `Cmd+Alt+.` (Mac) / `Ctrl+Alt+.` (Windows/Linux)
+- **Find Book Example**: `Cmd+Alt+Shift+B` (Mac) / `Ctrl+Alt+Shift+B` (Windows/Linux)
 - **Focus on AI First Books Panel**: Use the command `ai-first-programming.focus` or click the sidebar icon
 
 ### GitHub Repository
