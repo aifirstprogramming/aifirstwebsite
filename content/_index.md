@@ -40,10 +40,18 @@ Each book is carefully designed so that AI-generated responses build topics incr
 
 ### AI First CLI
 
-If you work in a terminal, the **aifirst** CLI is your companion. One line installs it:
+If you work in a terminal, the **aifirst** CLI is your companion. One line installs it.
+
+**macOS and Linux**
 
 ```bash
 curl -fsSL https://aifirstprogramming.com/install.sh | bash
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://aifirstprogramming.com/install.ps1 | iex
 ```
 
 It includes a guided offline learner that needs no AI account or tool, and can also
