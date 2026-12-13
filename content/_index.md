@@ -54,6 +54,12 @@ curl -fsSL https://aifirstprogramming.com/install.sh | bash
 irm https://aifirstprogramming.com/install.ps1 | iex
 ```
 
+**With npm** (Node.js 18 or later), if you can't run the install script or already use Node:
+
+```text
+npm install -g aifirst
+```
+
 It includes a guided offline learner that needs no AI account or tool, and can also
 add book skills to Claude Code, Codex, Antigravity, and VS Code. In every mode it
 serves the book's exact examples and keeps track of completed exercises.

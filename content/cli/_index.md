@@ -29,7 +29,20 @@ curl -fsSL https://aifirstprogramming.com/install.sh | bash
 irm https://aifirstprogramming.com/install.ps1 | iex
 ```
 
-Nothing else is required — no Node, no Python, no JVM. The download is a single self-contained
+**With npm**
+
+If you can't run the install script, for example on a locked-down work machine, or you
+already use Node.js 18 or later, install from npm instead:
+
+```text
+npm install -g aifirst
+aifirst init
+```
+
+To try it without installing anything, run `npx -y aifirst init`. Keep an npm install up to
+date with `npm install -g aifirst@latest`.
+
+The install script needs nothing else — no Node, no Python, no JVM. The download is a single self-contained
 program with all the book content inside it, so it works offline once installed.
 
 On Linux and Windows, the installer continues directly into guided setup. On
