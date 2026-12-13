@@ -25,7 +25,7 @@ curl -fsSL https://aifirstprogramming.com/install.sh | bash
 
 **Windows (PowerShell)**
 
-```powershell
+```text
 irm https://aifirstprogramming.com/install.ps1 | iex
 ```
 
